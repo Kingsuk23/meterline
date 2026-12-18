@@ -1,4 +1,4 @@
-import type { errorCode, apiSuccess, apiFailure } from '@/types/result-type';
+import type { errorCode, apiSuccess, apiFailure } from '@/types/result-types';
 
 export class appError extends Error {
     constructor(

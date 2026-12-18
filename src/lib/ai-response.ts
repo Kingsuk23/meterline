@@ -1,4 +1,5 @@
-import { SUPPORTED_MODEL_IDS } from '@/constants/modals';
+import { PROVIDERS } from '@/constants/provider';
+import { TASKS } from '@/constants/task';
 import { Type, type Schema } from '@google/genai';
 
 const status: Schema = {
@@ -31,6 +32,18 @@ const numberField = (): Schema => ({
     required: ['value', 'status'],
 });
 
+const FIELD_KEYS = [
+    'provider',
+    'model',
+    'requestPerMonths',
+    'inputToken',
+    'outputToken',
+    'task',
+    'quality',
+    'repeatedPrefixPct',
+    'batchablePct',
+] as const;
+
 export const intakeResponseSchema: Schema = {
     type: Type.OBJECT,
     properties: {
@@ -41,26 +54,12 @@ export const intakeResponseSchema: Schema = {
                 type: Type.OBJECT,
                 properties: {
                     label: { type: Type.STRING },
-                    provider: stringField([
-                        'openai',
-                        'anthropic',
-                        'google',
-                        'mistral',
-                        'deepseek',
-                        'meta-hosted',
-                    ]),
-                    requestPerMonth: numberField(),
+                    provider: stringField([...PROVIDERS]),
+                    requestPerMonths: numberField(),
                     inputToken: numberField(),
                     outputToken: numberField(),
-                    model: stringField(SUPPORTED_MODEL_IDS),
-                    task: stringField([
-                        'chat',
-                        'classification',
-                        'summarisation',
-                        'code',
-                        'rag',
-                        'agentic',
-                    ]),
+                    model: stringField(),
+                    task: stringField([...TASKS]),
                     quality: stringField([
                         'frontier',
                         'good_enough',
@@ -69,7 +68,10 @@ export const intakeResponseSchema: Schema = {
                     repeatedPrefixPct: numberField(),
                     batchablePct: numberField(),
                 },
+                required: ['label', ...FIELD_KEYS],
+                propertyOrdering: ['label', ...FIELD_KEYS],
             },
         },
     },
+    required: ['lines'],
 };

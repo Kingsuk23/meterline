@@ -2,6 +2,7 @@ import localFont from 'next/font/local';
 import type { Metadata } from 'next';
 
 import '../styles/globals.css';
+import { Toaster } from 'react-hot-toast';
 
 const robotoSans = localFont({
     src: [
@@ -43,6 +44,14 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <html lang="en" className={`${robotoSans.variable} antialiased`}>
             <body className="min-h-screen max-w-7xl mx-auto overflow-x-hidden flex flex-col font-sans md:px-4 px-2 bg-background text-foreground">
                 {children}
+                <Toaster
+                    toastOptions={{
+                        style: {
+                            color: '#f2f2f2',
+                            backgroundColor: '#252525',
+                        },
+                    }}
+                />
             </body>
         </html>
     );

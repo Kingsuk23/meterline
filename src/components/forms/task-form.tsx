@@ -11,6 +11,8 @@ import {
 import { cn } from 'cn';
 import { useCallback } from 'react';
 import { Loader } from 'lucide-react';
+import { callIntake } from '@/services/call-intake';
+import toast from 'react-hot-toast';
 
 const TaskForm = () => {
     const {
@@ -33,8 +35,20 @@ const TaskForm = () => {
     }).trim().length;
 
     const onSubmit = useCallback(
-        (input: taskInputType) => {
-            console.log(input);
+        async (input: taskInputType) => {
+            const controller = new AbortController();
+
+            const result = await callIntake({
+                task: input.task,
+                signal: controller.signal,
+            });
+
+            if (!result.success) {
+                toast.error(result.error.message);
+                return;
+            }
+
+            console.log(result.data);
             reset();
         },
         [reset],
@@ -56,7 +70,7 @@ const TaskForm = () => {
             <label htmlFor="task" className="sr-only">
                 Description
             </label>
-            <div className="relative overflow-hidden">
+            <div className="relative overflow-hidden p-0.5">
                 <Textarea
                     id="task"
                     placeholder="Support bot on GPT-4o, about 40k chats a month, long system prompt, plus a nightly job that tags 200k tickets."

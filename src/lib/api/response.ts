@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import { ZodError } from 'zod';
 
-import { apiFailure, apiResponse } from '@/types/result-type';
+import { apiFailure, apiResponse } from '@/types/result-types';
 import { appError, fail } from './result';
-import { STATUS } from '@/constants/responnse-constants';
+import { STATUS } from '@/constants/response-constants';
 
 export const handleError = (error: unknown): apiFailure => {
     if (error instanceof appError) {

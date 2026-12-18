@@ -1,4 +1,4 @@
-import { apiResponse } from '@/types/result-type';
+import { apiResponse } from '@/types/result-types';
 import { fail } from './result';
 
 export const fetchApi = async <T>(

@@ -1,9 +1,9 @@
 import { Ratelimit } from '@upstash/ratelimit';
-import { Redis } from '@upstash/redis';
+import { redisClient } from '../redis-client';
 
 export const rateLimiter = {
     aiProtector: new Ratelimit({
-        redis: Redis.fromEnv(),
+        redis: redisClient,
         limiter: Ratelimit.slidingWindow(5, '1 m'),
         prefix: 'rl:',
     }),

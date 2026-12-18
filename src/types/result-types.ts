@@ -4,7 +4,9 @@ export type errorCode =
     | 'FORBIDDEN'
     | 'NOT_FOUNT'
     | 'RATE_LIMITED'
-    | 'INTERNAL_ERROR';
+    | 'INTERNAL_ERROR'
+    | 'BAD_OUTPUT'
+    | 'AI_BUSY';
 
 export type apiSuccess<T> = { success: true; data: T };
 
