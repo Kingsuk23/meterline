@@ -2,34 +2,15 @@ import { PROVIDERS } from '@/constants/provider';
 import { TASKS } from '@/constants/task';
 import { Type, type Schema } from '@google/genai';
 
-const status: Schema = {
-    type: Type.STRING,
-    enum: ['stated', 'inferred', 'missing'],
-};
-
 const stringField = (allowed?: string[]): Schema => ({
-    type: Type.OBJECT,
-    properties: {
-        value: {
-            type: Type.STRING,
-            nullable: true,
-            ...(allowed && { enum: allowed }),
-        },
-        status,
-    },
-    required: ['value', 'status'],
+    type: Type.STRING,
+    nullable: true,
+    ...(allowed && { enum: allowed }),
 });
 
 const numberField = (): Schema => ({
-    type: Type.OBJECT,
-    properties: {
-        value: {
-            type: Type.NUMBER,
-            nullable: true,
-        },
-        status,
-    },
-    required: ['value', 'status'],
+    type: Type.NUMBER,
+    nullable: true,
 });
 
 const FIELD_KEYS = [

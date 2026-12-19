@@ -13,8 +13,11 @@ import { useCallback } from 'react';
 import { Loader } from 'lucide-react';
 import { callIntake } from '@/services/call-intake';
 import toast from 'react-hot-toast';
+import { useWorkload } from '@/store/user-workload-store';
 
 const TaskForm = () => {
+    const setLine = useWorkload((s) => s.setLine);
+
     const {
         handleSubmit,
         control,
@@ -48,10 +51,10 @@ const TaskForm = () => {
                 return;
             }
 
-            console.log(result.data);
+            setLine(result.data.lines);
             reset();
         },
-        [reset],
+        [reset, setLine],
     );
 
     return (
@@ -77,7 +80,6 @@ const TaskForm = () => {
                     {...register('task')}
                     aria-invalid={errors.task ? true : false}
                     className="pb-6 h-20"
-                    rows={5}
                 />
                 <span
                     className={cn(
