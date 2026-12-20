@@ -4,5 +4,5 @@ export const PROVIDERS = [
     'google',
     'mistral',
     'deepseek',
-    'groq',
+    'meta',
 ] as const;

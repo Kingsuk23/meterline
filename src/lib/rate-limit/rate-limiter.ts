@@ -5,7 +5,12 @@ export const rateLimiter = {
     aiProtector: new Ratelimit({
         redis: redisClient,
         limiter: Ratelimit.slidingWindow(5, '1 m'),
-        prefix: 'rl:',
+        prefix: 'rl:ai_protector',
+    }),
+    calculatorEndPoint: new Ratelimit({
+        redis: redisClient,
+        limiter: Ratelimit.slidingWindow(5, '1 m'),
+        prefix: 'rl:calculator_end_point',
     }),
 };
 

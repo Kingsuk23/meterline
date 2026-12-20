@@ -100,6 +100,7 @@ export const POST = async (req: NextRequest) => {
         }
 
         const parse = genaiOutputValidation.safeParse(json);
+
         if (!parse.success) {
             return respond(
                 fail(
@@ -109,7 +110,7 @@ export const POST = async (req: NextRequest) => {
             );
         }
 
-        return respond(ok(parse.data));
+        return respond(ok(parse.data.lines));
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
         if (error instanceof appError) {
@@ -130,6 +131,7 @@ export const POST = async (req: NextRequest) => {
                 ),
             );
         }
+        console.log(error);
         return respond(fail('INTERNAL_ERROR', 'Something went wrong'));
     } finally {
         clearTimeout(timer);

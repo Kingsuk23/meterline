@@ -1,21 +1,11 @@
 import { PROVIDERS } from '@/constants/provider';
+import { QUALITY } from '@/constants/quality';
 import { TASKS } from '@/constants/task';
 import { Type, type Schema } from '@google/genai';
 
-const stringField = (allowed?: string[]): Schema => ({
-    type: Type.STRING,
-    nullable: true,
-    ...(allowed && { enum: allowed }),
-});
-
-const numberField = (): Schema => ({
-    type: Type.NUMBER,
-    nullable: true,
-});
-
-const FIELD_KEYS = [
-    'provider',
+export const FIELD_KEYS = [
     'model',
+    'provider',
     'requestPerMonths',
     'inputToken',
     'outputToken',
@@ -24,6 +14,45 @@ const FIELD_KEYS = [
     'repeatedPrefixPct',
     'batchablePct',
 ] as const;
+
+const status: Schema = {
+    type: Type.STRING,
+    enum: ['stated', 'inferred', 'missing'],
+};
+
+const stringField = (allowed?: readonly string[]): Schema => ({
+    type: Type.OBJECT,
+    properties: {
+        value: {
+            type: Type.STRING,
+            nullable: true,
+            ...(allowed && { enum: [...allowed] }),
+        },
+        status,
+    },
+    required: ['value', 'status'],
+    propertyOrdering: ['value', 'status'],
+});
+
+const numberField = (): Schema => ({
+    type: Type.OBJECT,
+    properties: {
+        value: { type: Type.NUMBER, nullable: true },
+        status,
+    },
+    required: ['value', 'status'],
+    propertyOrdering: ['value', 'status'],
+});
+
+const text = (): Schema => ({
+    type: Type.OBJECT,
+    properties: {
+        value: { type: Type.STRING, nullable: true },
+        status,
+    },
+    required: ['value', 'status'],
+    propertyOrdering: ['value', 'status'],
+});
 
 export const intakeResponseSchema: Schema = {
     type: Type.OBJECT,
@@ -34,18 +63,14 @@ export const intakeResponseSchema: Schema = {
             items: {
                 type: Type.OBJECT,
                 properties: {
-                    label: { type: Type.STRING },
-                    provider: stringField([...PROVIDERS]),
+                    label: text(),
+                    provider: stringField(PROVIDERS),
+                    model: stringField(),
                     requestPerMonths: numberField(),
                     inputToken: numberField(),
                     outputToken: numberField(),
-                    model: stringField(),
-                    task: stringField([...TASKS]),
-                    quality: stringField([
-                        'frontier',
-                        'good_enough',
-                        'cheapest',
-                    ]),
+                    task: stringField(TASKS),
+                    quality: stringField(QUALITY),
                     repeatedPrefixPct: numberField(),
                     batchablePct: numberField(),
                 },

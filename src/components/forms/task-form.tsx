@@ -9,14 +9,18 @@ import {
     taskInputValidator,
 } from '@/schemas/task-input-zod-validator';
 import { cn } from 'cn';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { Loader } from 'lucide-react';
 import { callIntake } from '@/services/call-intake';
 import toast from 'react-hot-toast';
 import { useWorkload } from '@/store/user-workload-store';
+import { normalizeLine } from '@/lib/empty-line';
+
+const MAX_LENGTH = 1000;
 
 const TaskForm = () => {
-    const setLine = useWorkload((s) => s.setLine);
+    const setLines = useWorkload((s) => s.setLines);
+    const abortRef = useRef<AbortController | null>(null);
 
     const {
         handleSubmit,
@@ -24,43 +28,50 @@ const TaskForm = () => {
         register,
         reset,
         formState: { errors, isSubmitting },
-    } = useForm({
+    } = useForm<taskInputType>({
         resolver: zodResolver(taskInputValidator),
-        defaultValues: {
-            task: '',
-        },
+        defaultValues: { task: '' },
         mode: 'onChange',
     });
 
-    const inputLength = useWatch({
-        control,
-        name: 'task',
-    }).trim().length;
+    const inputLength = (useWatch({ control, name: 'task' }) ?? '').trim()
+        .length;
+
+    useEffect(() => () => abortRef.current?.abort(), []);
 
     const onSubmit = useCallback(
         async (input: taskInputType) => {
+            abortRef.current?.abort();
             const controller = new AbortController();
+            abortRef.current = controller;
 
-            const result = await callIntake({
-                task: input.task,
-                signal: controller.signal,
-            });
+            try {
+                const result = await callIntake({
+                    task: input.task,
+                    signal: controller.signal,
+                });
 
-            if (!result.success) {
-                toast.error(result.error.message);
-                return;
+                if (!result.success) {
+                    toast.error(result.error.message);
+                    return;
+                }
+
+                setLines(result.data.map(normalizeLine));
+                reset();
+            } catch (err) {
+                if (err instanceof DOMException && err.name === 'AbortError') {
+                    return;
+                }
+                toast.error('Something went wrong. Please try again.');
             }
-
-            setLine(result.data.lines);
-            reset();
         },
-        [reset, setLine],
+        [reset, setLines],
     );
 
     return (
         <form
             className="flex flex-col space-y-4"
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={(e) => void handleSubmit(onSubmit)(e)}
         >
             <div className="flex flex-col space-y-1">
                 <h1 className="text-xl font-semibold">
@@ -70,6 +81,7 @@ const TaskForm = () => {
                     Describe your setup in your own words. No login needed.
                 </p>
             </div>
+
             <label htmlFor="task" className="sr-only">
                 Description
             </label>
@@ -78,16 +90,16 @@ const TaskForm = () => {
                     id="task"
                     placeholder="Support bot on GPT-4o, about 40k chats a month, long system prompt, plus a nightly job that tags 200k tickets."
                     {...register('task')}
-                    aria-invalid={errors.task ? true : false}
+                    aria-invalid={!!errors.task}
                     className="pb-6 h-20"
                 />
                 <span
                     className={cn(
                         'text-sm text-muted-foreground absolute bottom-1 right-2',
-                        inputLength > 1000 && 'text-destructive',
+                        inputLength > MAX_LENGTH && 'text-destructive',
                     )}
                 >
-                    {inputLength}/1000
+                    {inputLength}/{MAX_LENGTH}
                 </span>
             </div>
 
@@ -96,6 +108,7 @@ const TaskForm = () => {
                     {errors.task.message}
                 </span>
             )}
+
             <div className="flex space-x-2 items-center">
                 <Button className="w-fit" type="submit" disabled={isSubmitting}>
                     {isSubmitting && <Loader className="animate-spin" />} Fill

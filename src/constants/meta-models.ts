@@ -1,0 +1,66 @@
+import { uniform } from '@/lib/uniform';
+import { ModelSpec } from '@/types/models-types';
+
+export const META_MODELS: ModelSpec[] = [
+    {
+        id: 'meta/muse-wonder-1.0',
+        provider: 'meta',
+        name: 'Muse Wonder 1.0',
+        tiers: uniform(3),
+        inputPer1M: 4.0,
+        outputPer1M: 20.0,
+        cacheReadPer1M: 0.2,
+        recommendable: true,
+    },
+    {
+        id: 'meta/muse-spark-1.3',
+        provider: 'meta',
+        name: 'Muse Spark 1.3',
+        tiers: uniform(2),
+        inputPer1M: 1.25,
+        outputPer1M: 4.25,
+        cacheReadPer1M: 0.15,
+        recommendable: true,
+    },
+    {
+        id: 'meta/muse-ember-1.1',
+        provider: 'meta',
+        name: 'Muse Ember 1.1',
+        tiers: uniform(1),
+        inputPer1M: 0.07,
+        outputPer1M: 0.35,
+        cacheReadPer1M: 0.002,
+        recommendable: true,
+    },
+
+    {
+        id: 'meta/muse-spark-1.2',
+        provider: 'meta',
+        name: 'Muse Spark 1.2',
+        tiers: uniform(2),
+        inputPer1M: 1.25,
+        outputPer1M: 4.25,
+        cacheReadPer1M: 0.15,
+        recommendable: false,
+    },
+    {
+        id: 'meta/muse-spark-1.1',
+        provider: 'meta',
+        name: 'Muse Spark 1.1',
+        tiers: uniform(2),
+        inputPer1M: 1.25,
+        outputPer1M: 4.25,
+        cacheReadPer1M: 0.15,
+        recommendable: false,
+    },
+    {
+        id: 'meta/muse-ember-1.0',
+        provider: 'meta',
+        name: 'Muse Ember 1.0',
+        tiers: uniform(1),
+        inputPer1M: 0.1,
+        outputPer1M: 0.5,
+        cacheReadPer1M: 0.004,
+        recommendable: false,
+    },
+];
