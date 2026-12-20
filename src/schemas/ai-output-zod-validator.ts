@@ -26,21 +26,21 @@ const enumValue = (values: readonly [string, ...string[]]) =>
         status,
     });
 
-export const genaiOutputValidation = z.object({
-    lines: z
-        .array(
-            z.object({
-                label: text,
-                model: text,
-                provider: enumValue(PROVIDERS),
-                task: enumValue(TASKS),
-                quality: enumValue(QUALITY),
-                requestPerMonths: count,
-                inputToken: count,
-                outputToken: count,
-                repeatedPrefixPct: percentage,
-                batchablePct: percentage,
-            }),
-        )
-        .max(6),
+export const genaiSchema = z.object({
+    label: text,
+    model: text,
+    provider: enumValue(PROVIDERS),
+    task: enumValue(TASKS),
+    quality: enumValue(QUALITY),
+    requestPerMonths: count,
+    inputToken: count,
+    outputToken: count,
+    repeatedPrefixPct: percentage,
+    batchablePct: percentage,
 });
+
+export const genaiOutputValidation = z.object({
+    lines: z.array(genaiSchema).max(6),
+});
+
+export type genaiSchemaType = z.infer<typeof genaiSchema>;

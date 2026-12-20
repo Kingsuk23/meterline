@@ -52,7 +52,11 @@ export const useWorkload = create<WorkloadState>()(
         }),
         {
             name: 'user-workload',
-            version: 1,
+            version: 2,
+            migrate: (persisted: unknown, version) => {
+                if (version < 2) return { lines: [] };
+                return persisted;
+            },
             storage: createJSONStorage(() => localStorage),
             partialize: (s) => ({ lines: s.lines }),
         },

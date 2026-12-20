@@ -1,5 +1,6 @@
 import { fetchApi } from '@/lib/api/client';
-import { genaiOutputValidationType } from '@/schemas/ai-output-zod-validator';
+import { genaiSchemaType } from '@/schemas/ai-output-zod-validator';
+import { UserWorkloadOutput } from '@/schemas/user-workload-validator';
 import { apiResponse } from '@/types/result-types';
 
 export const callIntake = async ({
@@ -8,10 +9,27 @@ export const callIntake = async ({
 }: {
     task: string;
     signal?: AbortSignal;
-}): Promise<apiResponse<genaiOutputValidationType>> => {
-    const res = await fetchApi<genaiOutputValidationType>('/api/intake', {
+}): Promise<apiResponse<genaiSchemaType[]>> => {
+    const res = await fetchApi<genaiSchemaType[]>('/api/intake', {
         method: 'POST',
         body: JSON.stringify({ task }),
+        signal,
+        headers: { 'Content-Type': 'application/json' },
+    });
+
+    return res;
+};
+
+export const callCalculator = async ({
+    lines,
+    signal,
+}: {
+    lines: UserWorkloadOutput;
+    signal?: AbortSignal;
+}): Promise<apiResponse<string>> => {
+    const res = await fetchApi<string>('/api/calculate', {
+        method: 'POST',
+        body: JSON.stringify(lines),
         signal,
         headers: { 'Content-Type': 'application/json' },
     });

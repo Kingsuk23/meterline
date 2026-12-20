@@ -8,13 +8,8 @@ import {
 } from '@/schemas/user-workload-validator';
 import { useWorkload } from '@/store/user-workload-store';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-    FieldErrors,
-    FormProvider,
-    useFieldArray,
-    useForm,
-} from 'react-hook-form';
-import { Plus, Trash } from 'lucide-react';
+import { FormProvider, useFieldArray, useForm } from 'react-hook-form';
+import { Loader, Plus, Trash } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
 import { Button } from '../ui/button';
 import InnerWrapper from '../inner-wrapper';
@@ -27,26 +22,33 @@ import { emptyLine, normalizeLine } from '@/lib/empty-line';
 import InputField from '../input-fields';
 import LineHeading from '../line-heading';
 import ModelSelectField from '../model-select-field';
+import { callCalculator } from '@/services/call-intake';
+import { useRouter } from 'next/navigation';
+import toast from 'react-hot-toast';
 
 const DynamicForm = () => {
     const store = useStoreHydration();
+    const router = useRouter();
 
     const lines = useWorkload((s) => s.lines);
     const removeLine = useWorkload((s) => s.removeLine);
     const reset = useWorkload((s) => s.reset);
     const addLine = useWorkload((s) => s.addLine);
 
-    const values = useMemo<UserWorkloadInput>(
+    const values = useMemo(
         () => ({ lines: (lines ?? []).map(normalizeLine) }),
         [lines],
     );
-
     const methods = useForm<UserWorkloadInput, unknown, UserWorkloadOutput>({
         resolver: zodResolver(userWorkloadValidator),
         values,
     });
 
-    const { control, handleSubmit } = methods;
+    const {
+        control,
+        handleSubmit,
+        formState: { isSubmitting },
+    } = methods;
 
     const { fields, append, remove } = useFieldArray({
         control,
@@ -72,8 +74,15 @@ const DynamicForm = () => {
         remove();
     };
 
-    const onSubmit = (value: UserWorkloadOutput) => {
-        console.log(value);
+    const onSubmit = async (value: UserWorkloadOutput) => {
+        const result = await callCalculator({ lines: value });
+
+        if (!result.success) {
+            toast.error(result.error.message);
+            return;
+        }
+
+        router.push(`report/${result.data}`);
     };
 
     if (!store) return <DynamicFormSkeleton />;
@@ -201,6 +210,9 @@ const DynamicForm = () => {
                 {fields.length > 0 && (
                     <>
                         <Button type="submit" form="task-multi-input">
+                            {isSubmitting && (
+                                <Loader className="animate-spin" />
+                            )}{' '}
                             Calculate savings
                         </Button>
                         <Button
