@@ -15,7 +15,8 @@ It is built for developers, founders, and engineering leads who picked one front
 
 | Results page                             | Shareable report and OG image        |
 | ---------------------------------------- | ------------------------------------ |
-| ![Results](docs/screenshots/results.png) | ![Share](docs/screenshots/share.png) |
+| ![Results](docs/screenshots/results.png) | ![Share]<img width="1200" height="630" alt="opengraph-image" src="https://github.com/user-attachments/assets/bc7ce5fc-0c1c-43f9-8078-47326d12424b" />
+|
 
 ## How it works
 
