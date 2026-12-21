@@ -18,12 +18,6 @@ export const RECOMMENDABLE_MODELS = ALL_MODELS.filter(
     (model) => model.recommendable === true,
 );
 
-export const SUPPORTED_MODEL_IDS = ALL_MODELS.map((m) => m.id);
-
-export const MODEL_CATALOG_TEXT = ALL_MODELS.map(
-    (m) => `${m.id} = ${m.name}`,
-).join('\n');
-
 export const MODEL_CATALOG_BY_PROVIDER_TEXT = Object.entries(
     Object.groupBy(ALL_MODELS, (m) => m.provider),
 )

@@ -26,7 +26,7 @@ const enumValue = (values: readonly [string, ...string[]]) =>
         status,
     });
 
-export const genaiSchema = z.object({
+const genaiSchema = z.object({
     label: text,
     model: text,
     provider: enumValue(PROVIDERS),

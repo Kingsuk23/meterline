@@ -14,7 +14,6 @@ export const reports = pgTable(
     'reports',
     {
         id: uuid('id').defaultRandom().primaryKey(),
-        slug: text('slug').notNull().unique(),
         input: jsonb('input').$type<UserWorkloadInput>().notNull(),
         result: jsonb('result').$type<StoredReport>().notNull(),
         currentCents: integer('current_cents').notNull(),

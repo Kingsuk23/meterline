@@ -16,3 +16,25 @@ export type apiFailure = {
 };
 
 export type apiResponse<T> = apiSuccess<T> | apiFailure;
+
+export interface LeverSavings {
+    downgrade: number;
+    caching: number;
+    batch: number;
+    routing?: number;
+    meterline: number;
+}
+
+export type ReportLine = {
+    label: string;
+    fromModelId: string;
+    toModelId: string;
+    currentCents: number;
+    optimisedCents: number;
+    levers: {
+        downgrade: number;
+        caching: number;
+        batch: number;
+        meterline: number;
+    };
+};

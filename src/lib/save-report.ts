@@ -1,10 +1,8 @@
 import { UserWorkloadInput } from '@/schemas/user-workload-validator';
-import { customAlphabet } from 'nanoid';
 import { analyzeWorkload } from './analyze-workload';
 import { StoredReport } from '@/types/report';
 import { db } from '@/db';
 import { reports } from '@/db/schema';
-const makeSlug = customAlphabet('23456789abcdefghijkmnpqrstuvwxyz', 10);
 
 const cents = (n: number) => Math.round(n * 100);
 
@@ -12,8 +10,6 @@ export const saveReport = async (
     input: UserWorkloadInput,
     report: ReturnType<typeof analyzeWorkload>,
 ) => {
-    const slug = makeSlug();
-
     const result: StoredReport = {
         lines: report.lines.map((l) => ({
             label: l.label,
@@ -36,14 +32,16 @@ export const saveReport = async (
         },
     };
 
-    await db.insert(reports).values({
-        slug,
-        input,
-        result,
-        currentCents: cents(report.current),
-        optimisedCents: cents(report.optimised),
-        annualSavingCents: cents(report.annualSaving),
-    });
+    const [reportId] = await db
+        .insert(reports)
+        .values({
+            input,
+            result,
+            currentCents: cents(report.current),
+            optimisedCents: cents(report.optimised),
+            annualSavingCents: cents(report.annualSaving),
+        })
+        .returning({ id: reports.id });
 
-    return slug;
+    return reportId.id;
 };

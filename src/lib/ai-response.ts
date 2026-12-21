@@ -3,7 +3,7 @@ import { QUALITY } from '@/constants/quality';
 import { TASKS } from '@/constants/task';
 import { Type, type Schema } from '@google/genai';
 
-export const FIELD_KEYS = [
+const FIELD_KEYS = [
     'model',
     'provider',
     'requestPerMonths',

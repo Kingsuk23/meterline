@@ -23,7 +23,7 @@ const text = z.object({ value: z.string().min(1).max(80), status });
 const enumValue = <T extends readonly [string, ...string[]]>(values: T) =>
     z.object({ value: z.enum(values), status });
 
-export const lineSchema = z.object({
+const lineSchema = z.object({
     label: text,
     provider: enumValue([...PROVIDERS]),
     model: text,
