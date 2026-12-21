@@ -1,10 +1,10 @@
 # Meterline: LLM Cost Optimizer
 
-<App Name> is a free web app that shows engineering teams how much they overspend on LLM APIs. Describe your workload in plain English or fill in a form, and you get an instant cost breakdown, cheaper model options, the pricing levers you're missing (caching, batch, committed capacity), and a shareable report link.
+Meterline is a free web app that shows engineering teams how much they overspend on LLM APIs. Describe your workload in plain English or fill in a form, and you get an instant cost breakdown, cheaper model options, the pricing levers you're missing (caching, batch, committed capacity), and a shareable report link.
 
 It is built for developers, founders, and engineering leads who picked one frontier model at launch and never revisited it. It is also a lead-generation tool for Meterline, a fictional company that sells discounted committed-use LLM capacity.
 
-**Live demo:** <https://your-app.vercel.app>
+**Live demo:** https://meterline-gamma.vercel.app/report/d9b92854-2d79-4c89-b07c-6753e67e8cae
 **Demo video:** <https://link-to-video>
 
 ## Screenshots
