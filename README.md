@@ -4,7 +4,7 @@ Meterline is a free web app that shows engineering teams how much they overspend
 
 It is built for developers, founders, and engineering leads who picked one frontier model at launch and never revisited it. It is also a lead-generation tool for Meterline, a fictional company that sells discounted committed-use LLM capacity.
 
-**Live demo:** https://meterline-gamma.vercel.app/report/d9b92854-2d79-4c89-b07c-6753e67e8cae
+**Live demo:** https://meterline-gamma.vercel.app
 **Demo video:** <https://link-to-video>
 
 ## Screenshots
