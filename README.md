@@ -5,7 +5,10 @@ Meterline is a free web app that shows engineering teams how much they overspend
 It is built for developers, founders, and engineering leads who picked one frontier model at launch and never revisited it. It is also a lead-generation tool for Meterline, a fictional company that sells discounted committed-use LLM capacity.
 
 **Live demo:** https://meterline-gamma.vercel.app
-**Demo video:** <https://link-to-video>
+
+**Demo video:** 
+
+https://github.com/user-attachments/assets/7f1143d4-105a-4896-8ca9-204c3bb011cb
 
 ## Screenshots
 <img width="869" height="376" alt="image" src="https://github.com/user-attachments/assets/1bbeae87-5de0-489e-a893-bd0c39a09981" />
@@ -32,13 +35,11 @@ The LLM is used only for turning text into form fields. **All cost math and reco
 ### Install and run locally
 
 ```bash
-git clone https://github.com/<your-username>/<repo>.git
-cd <repo>
+git clone https://github.com/Kingsuk23/meterline.git
+cd meterline
 pnpm install
-cp .env.example .env.local   # then fill in the values below
 pnpm dev
 ```
-
 Open <http://localhost:3000>.
 
 ### Environment variables
