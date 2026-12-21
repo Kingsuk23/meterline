@@ -1,21 +1,20 @@
 # Meterline: LLM Cost Optimizer
 
-<App Name> is a free web app that shows engineering teams how much they overspend on LLM APIs. Describe your workload in plain English or fill in a form, and you get an instant cost breakdown, cheaper model options, the pricing levers you're missing (caching, batch, committed capacity), and a shareable report link.
+Meterline is a free web app that shows engineering teams how much they overspend on LLM APIs. Describe your workload in plain English or fill in a form, and you get an instant cost breakdown, cheaper model options, the pricing levers you're missing (caching, batch, committed capacity), and a shareable report link.
 
 It is built for developers, founders, and engineering leads who picked one frontier model at launch and never revisited it. It is also a lead-generation tool for Meterline, a fictional company that sells discounted committed-use LLM capacity.
 
-**Live demo:** <https://your-app.vercel.app>
-**Demo video:** <https://link-to-video>
+**Live demo:** https://meterline-gamma.vercel.app
+
+**Demo video:** 
+
+https://github.com/user-attachments/assets/7f1143d4-105a-4896-8ca9-204c3bb011cb
 
 ## Screenshots
-
-| Landing and intake                       | Review extracted fields                |
-| ---------------------------------------- | -------------------------------------- |
-| ![Landing](docs/screenshots/landing.png) | ![Review](docs/screenshots/review.png) |
-
-| Results page                             | Shareable report and OG image        |
-| ---------------------------------------- | ------------------------------------ |
-| ![Results](docs/screenshots/results.png) | ![Share](docs/screenshots/share.png) |
+<img width="869" height="376" alt="image" src="https://github.com/user-attachments/assets/1bbeae87-5de0-489e-a893-bd0c39a09981" />
+  <img width="796" height="673" alt="image" src="https://github.com/user-attachments/assets/1b197087-edf3-4d51-a576-7c1aa97296a8" />
+<img width="796" height="667" alt="image" src="https://github.com/user-attachments/assets/e1f905f2-3bd5-4929-8bb6-dc39406e5f56" />
+<img width="1200" height="630" alt="opengraph-image" src="https://github.com/user-attachments/assets/bc7ce5fc-0c1c-43f9-8078-47326d12424b" />
 
 ## How it works
 
@@ -36,13 +35,11 @@ The LLM is used only for turning text into form fields. **All cost math and reco
 ### Install and run locally
 
 ```bash
-git clone https://github.com/<your-username>/<repo>.git
-cd <repo>
+git clone https://github.com/Kingsuk23/meterline.git
+cd meterline
 pnpm install
-cp .env.example .env.local   # then fill in the values below
 pnpm dev
 ```
-
 Open <http://localhost:3000>.
 
 ### Environment variables
