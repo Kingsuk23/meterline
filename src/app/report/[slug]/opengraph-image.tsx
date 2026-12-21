@@ -3,7 +3,6 @@ import { ImageResponse } from 'next/og';
 import { getReports } from '@/action/reports';
 import { toDollars } from '@/lib/money-formatter';
 
-export const runtime = 'nodejs';
 export const alt = 'LLM cost savings report';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
