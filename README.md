@@ -8,18 +8,10 @@ It is built for developers, founders, and engineering leads who picked one front
 **Demo video:** <https://link-to-video>
 
 ## Screenshots
-
-| Landing and intake                       | Review extracted fields                |
-| ---------------------------------------- | -------------------------------------- |
-|<img width="869" height="376" alt="image" src="https://github.com/user-attachments/assets/1bbeae87-5de0-489e-a893-bd0c39a09981" />
- | <img width="796" height="673" alt="image" src="https://github.com/user-attachments/assets/1b197087-edf3-4d51-a576-7c1aa97296a8" />
- |
-
-| Results page                             | Shareable report and OG image        |
-| ---------------------------------------- | ------------------------------------ |
-| <img width="796" height="667" alt="image" src="https://github.com/user-attachments/assets/e1f905f2-3bd5-4929-8bb6-dc39406e5f56" />
- | <img width="1200" height="630" alt="opengraph-image" src="https://github.com/user-attachments/assets/bc7ce5fc-0c1c-43f9-8078-47326d12424b" />
-|
+<img width="869" height="376" alt="image" src="https://github.com/user-attachments/assets/1bbeae87-5de0-489e-a893-bd0c39a09981" />
+  <img width="796" height="673" alt="image" src="https://github.com/user-attachments/assets/1b197087-edf3-4d51-a576-7c1aa97296a8" />
+<img width="796" height="667" alt="image" src="https://github.com/user-attachments/assets/e1f905f2-3bd5-4929-8bb6-dc39406e5f56" />
+<img width="1200" height="630" alt="opengraph-image" src="https://github.com/user-attachments/assets/bc7ce5fc-0c1c-43f9-8078-47326d12424b" />
 
 ## How it works
 
